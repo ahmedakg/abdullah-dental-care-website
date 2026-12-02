@@ -575,10 +575,13 @@ small { font-size: .84rem; }
   align-items: center;
   justify-content: space-between;
   gap: .5rem;
+  flex-wrap: wrap;
+  row-gap: .4rem;
   font-size: .82rem;
   color: var(--ink-mute);
 }
 .card__price { color: var(--teal); font-weight: 600; font-size: .87rem; }
+.card__foot-right { display: inline-flex; align-items: center; gap: .5rem; flex-wrap: wrap; }
 .card__book {
   color: var(--teal);
   font-weight: 600;
