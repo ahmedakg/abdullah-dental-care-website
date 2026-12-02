@@ -121,7 +121,7 @@ small { font-size: .84rem; }
 
 /* ---------------- Buttons ---------------- */
 .btn {
-  --btn-bg: var(--teal);
+  --btn-bg: var(--terracotta);
   --btn-fg: #fff;
   display: inline-flex;
   align-items: center;
@@ -138,10 +138,10 @@ small { font-size: .84rem; }
   text-decoration: none;
   cursor: pointer;
   transition: transform .18s ease, box-shadow .18s ease, background .18s ease, color .18s ease;
-  box-shadow: 0 10px 24px -14px rgba(7, 63, 59, .7);
+  box-shadow: 0 10px 24px -14px rgba(184, 92, 58, .7);
   text-align: center;
 }
-.btn:hover { transform: translateY(-1px); color: var(--btn-fg); }
+.btn:hover { transform: translateY(-1px); color: var(--btn-fg); background: #a34f2f; }
 .btn:active { transform: translateY(0); }
 .btn svg { width: 18px; height: 18px; flex: none; }
 
@@ -1197,7 +1197,8 @@ details.faq .faq__body p { font-size: .92rem; color: var(--ink-soft); }
 @media (max-width: 1024px) {
   .hero__grid { grid-template-columns: 1fr; }
   .hero__media { order: -1; max-width: 520px; margin-inline: auto; width: 100%; }
-  .hero__frame { aspect-ratio: 4 / 3.1; border-radius: 120px 120px 20px 20px; }
+  .hero__frame { aspect-ratio: 4 / 3.1; border-radius: 24px; clip-path: none; }
+  .about__media img { clip-path: none; border-radius: 16px; }
   .hero__card--hours { left: auto; right: 1rem; bottom: 1rem; }
   .hero__card--rating { right: auto; left: -0.5rem; top: 1.4rem; }
   .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -1228,7 +1229,8 @@ details.faq .faq__body p { font-size: .92rem; color: var(--ink-soft); }
 
 @media (max-width: 620px) {
   body { font-size: 16px; }
-  .cards { grid-template-columns: 1fr; }
+  .cards { grid-template-columns: 1fr !important; }
+  #treatments .cards .card:first-child { grid-column: auto !important; }
   .tech { grid-template-columns: 1fr; }
   .team { grid-template-columns: 1fr; }
   .gallery { grid-template-columns: 1fr; }
