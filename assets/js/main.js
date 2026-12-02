@@ -189,10 +189,31 @@
       status.textContent = text;
       if (detail) detail.textContent = sub;
       if (card) card.classList.toggle("is-closed", closed);
+
+      /* after-hours banner */
+      var banner = document.getElementById("afterHoursBanner");
+      if (banner && !sessionStorage.getItem("ahDismissed")) {
+        banner.hidden = !closed;
+        banner.classList.toggle("is-visible", closed);
+      }
     }
 
     update();
     setInterval(update, 60000);
+  })();
+
+  /* ---------- after-hours banner dismiss ---------- */
+  (function afterHoursDismiss() {
+    var banner = document.getElementById("afterHoursBanner");
+    if (!banner) return;
+    var closeBtn = banner.querySelector(".afterhours__close");
+    if (closeBtn) {
+      closeBtn.addEventListener("click", function () {
+        banner.hidden = true;
+        banner.classList.remove("is-visible");
+        try { sessionStorage.setItem("ahDismissed", "1"); } catch (e) {}
+      });
+    }
   })();
 
   /* ---------- appointment form ---------- */
