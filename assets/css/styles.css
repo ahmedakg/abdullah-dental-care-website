@@ -463,6 +463,21 @@ small { font-size: .84rem; }
 }
 .trust__label { font-size: .79rem; letter-spacing: .06em; color: #a9c6bd; line-height: 1.3; }
 
+/* ---------------- Service areas ---------------- */
+.areas { display: flex; flex-wrap: wrap; gap: .55rem; }
+.areas__chip {
+  display: inline-block;
+  padding: .42rem .85rem;
+  border-radius: 999px;
+  background: #fff;
+  border: 1px solid var(--line);
+  font-size: .86rem;
+  color: var(--ink-soft);
+  letter-spacing: .01em;
+  line-height: 1.2;
+}
+.areas__note { margin-top: 1.1rem; color: var(--ink-mute); font-size: .9rem; }
+
 /* ---------------- Sections ---------------- */
 .section { padding: clamp(3.4rem, 7vw, 6rem) 0; }
 .section--tight { padding: clamp(2.6rem, 5vw, 4rem) 0; }
