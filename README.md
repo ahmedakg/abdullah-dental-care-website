@@ -1,6 +1,6 @@
 # Abdullah Dental Care — website
 
-Marketing site and appointment booking for **Abdullah Dental Care**, 37-G4 Main Road, Phase 2, Hayatabad, Peshawar.
+Marketing site and appointment booking for **Abdullah Dental Care**, Phase 2, Hayatabad, Peshawar.
 
 Static HTML, CSS and JavaScript. No build step, no dependencies, no tracking. Host it anywhere (GitHub Pages, Netlify, Vercel, Cloudflare Pages).
 
