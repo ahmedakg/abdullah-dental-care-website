@@ -1,0 +1,13 @@
+/* TEAM */
+Clinic: Abdullah Dental Care
+Founder: Dr. Ahmed Abdullah (BDS, MPH)
+Consultant Orthodontist: Dr. Faizan
+Location: Phase 2, Hayatabad, Peshawar, Pakistan
+Since: 2009
+
+/* SITE */
+Last update: 2026-12-02
+Language: English, Urdu
+Doctype: HTML5
+IDE: hand-coded HTML/CSS/JS, no frameworks
+Hosting: GitHub Pages
