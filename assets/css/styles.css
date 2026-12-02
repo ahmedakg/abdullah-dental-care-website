@@ -731,6 +731,47 @@ table.fees tbody tr:last-child td { border-bottom: 0; }
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 1.1rem;
 }
+
+/* ---------- testimonials ---------- */
+.testimonials {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.1rem;
+}
+.testimonial {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1.4rem 1.35rem;
+  display: flex;
+  flex-direction: column;
+  gap: .6rem;
+}
+.testimonial__stars {
+  color: var(--gold);
+  font-size: 1rem;
+  letter-spacing: .05em;
+}
+.testimonial blockquote {
+  margin: 0;
+  font-size: .95rem;
+  line-height: 1.55;
+  color: var(--ink);
+  font-style: italic;
+}
+.testimonial__meta {
+  margin: 0;
+  font-size: .8rem;
+  color: var(--ink-mute);
+  font-weight: 600;
+}
+.reviews__cta {
+  margin-top: 1.6rem;
+  text-align: center;
+  font-size: .95rem;
+  color: var(--ink-soft);
+}
+.reviews__cta a { color: var(--teal); font-weight: 600; }
 .person {
   background: #fff;
   border: 1px solid var(--line);
@@ -912,6 +953,16 @@ table.fees tbody tr:last-child td { border-bottom: 0; }
   align-items: flex-start;
 }
 .result__hint svg { width: 14px; height: 14px; flex: none; margin-top: .18rem; }
+.result__autostatus {
+  margin: .6rem 0 .2rem;
+  font-size: .85rem;
+  font-weight: 600;
+  color: var(--teal);
+  min-height: 1.2em;
+}
+.result__autostatus.is-blocked { color: var(--gold); }
+@keyframes pulse-cta { 0%,100% { box-shadow: 0 0 0 0 rgba(20,120,90,.45); } 50% { box-shadow: 0 0 0 8px rgba(20,120,90,0); } }
+.btn.is-pulse { animation: pulse-cta 1.4s ease-in-out 3; }
 .result__again {
   background: none;
   border: 0;
@@ -1134,6 +1185,7 @@ details.faq .faq__body p { font-size: .92rem; color: var(--ink-soft); }
   .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .tech { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .team { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .testimonials { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .booking__grid { grid-template-columns: 1fr; }
   .faq__grid { grid-template-columns: 1fr; }
   .contact__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -1161,6 +1213,7 @@ details.faq .faq__body p { font-size: .92rem; color: var(--ink-soft); }
   .cards { grid-template-columns: 1fr; }
   .tech { grid-template-columns: 1fr; }
   .team { grid-template-columns: 1fr; }
+  .testimonials { grid-template-columns: 1fr; }
   .contact__grid { grid-template-columns: 1fr; }
   .form-grid { grid-template-columns: 1fr; }
   .hero__frame { aspect-ratio: 4 / 3.4; }

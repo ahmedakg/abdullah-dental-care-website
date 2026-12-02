@@ -18,6 +18,16 @@
 
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+  /* ---------- privacy-friendly analytics (GoatCounter) ---------- */
+  function track(name) {
+    try {
+      if (navigator.doNotTrack === "1" || window.doNotTrack === "1") return;
+      if (window.goatcounter && typeof window.goatcounter.count === "function") {
+        window.goatcounter.count({ path: name, title: name, event: true });
+      }
+    } catch (e) {}
+  }
+
   /* ---------- sticky header ---------- */
   var header = document.querySelector(".site-header");
   if (header) {
@@ -63,12 +73,19 @@
     a.addEventListener("click", function () {
       var service = a.getAttribute("data-book");
       var select = document.getElementById("pService");
-      if (!service || !select) return;
-      Array.prototype.forEach.call(select.options, function (opt) {
-        if (opt.value === service) opt.selected = true;
-      });
+      if (service && select) {
+        Array.prototype.forEach.call(select.options, function (opt) {
+          if (opt.value === service) opt.selected = true;
+        });
+      }
+      track("book-click");
     });
   });
+
+  var quickBook = document.getElementById("quickBook");
+  if (quickBook) quickBook.addEventListener("click", function () { track("quick-book-click"); });
+  var waFloat = document.getElementById("waFloat");
+  if (waFloat) waFloat.addEventListener("click", function () { track("floating-wa-click"); });
 
   /* ---------- scroll reveal ---------- */
   var revealEls = document.querySelectorAll(".reveal");
@@ -302,8 +319,12 @@
 
     /* auto-open the main line to cut the final tap */
     var primaryWa = result.querySelector('[data-wa="923345822622"]');
+    var autoOpened = false;
     if (primaryWa) {
-      try { window.open(primaryWa.href, "_blank", "noopener"); } catch (err) {}
+      try {
+        var openedWin = window.open(primaryWa.href, "_blank", "noopener");
+        autoOpened = !!openedWin && !openedWin.closed;
+      } catch (err) { autoOpened = false; }
     }
 
     formIntro.hidden = true;
@@ -314,8 +335,22 @@
     result.setAttribute("aria-hidden", "false");
     result.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "center" });
 
+    var autoStatus = document.getElementById("waAutoStatus");
+    if (autoStatus) {
+      if (autoOpened) {
+        autoStatus.textContent = "WhatsApp opened in a new tab — just press send.";
+        autoStatus.classList.remove("is-blocked");
+      } else {
+        autoStatus.textContent = "WhatsApp didn't open automatically (popup blocked). Tap the green button below.";
+        autoStatus.classList.add("is-blocked");
+        if (primaryWa) primaryWa.classList.add("is-pulse");
+      }
+    }
+
     var primary = result.querySelector("[data-wa]");
     if (primary) primary.focus({ preventScroll: true });
+
+    track("booking-submitted");
   });
 
   if (resetLink) {
@@ -326,6 +361,9 @@
       if (formNote) formNote.hidden = false;
       if (submitBtn) submitBtn.hidden = false;
       resetLink.hidden = true;
+    var autoStatusReset = document.getElementById("waAutoStatus");
+    if (autoStatusReset) { autoStatusReset.textContent = ""; autoStatusReset.classList.remove("is-blocked"); }
+    result.querySelectorAll(".is-pulse").forEach(function (el) { el.classList.remove("is-pulse"); });
     });
   }
 
