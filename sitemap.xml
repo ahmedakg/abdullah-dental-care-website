@@ -1,24 +1,77 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
-        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://ahmedakg.github.io/abdullah-dental-care-website/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="en-PK" href="https://ahmedakg.github.io/abdullah-dental-care-website/"/>
+    <xhtml:link rel="alternate" hreflang="ur-PK" href="https://ahmedakg.github.io/abdullah-dental-care-website/ur/"/>
     <image:image>
       <image:loc>https://ahmedakg.github.io/abdullah-dental-care-website/assets/img/clinic-room.jpg</image:loc>
       <image:title>Treatment room at Abdullah Dental Care, Hayatabad</image:title>
-      <image:caption>Dental chair, teal accent wall and daylight in the treatment room at Abdullah Dental Care, Phase 2, Hayatabad, Peshawar.</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://ahmedakg.github.io/abdullah-dental-care-website/assets/img/digital-dentistry.jpg</image:loc>
-      <image:title>Shade matching and digital scanning at Abdullah Dental Care</image:title>
-      <image:caption>Dentist matching a tooth shade and scanning a dental model to plan a crown.</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://ahmedakg.github.io/abdullah-dental-care-website/assets/img/og-image.jpg</image:loc>
       <image:title>Abdullah Dental Care — cosmetic and family dentistry in Hayatabad, Peshawar</image:title>
     </image:image>
+  </url>
+  <url>
+    <loc>https://ahmedakg.github.io/abdullah-dental-care-website/ur/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en-PK" href="https://ahmedakg.github.io/abdullah-dental-care-website/"/>
+    <xhtml:link rel="alternate" hreflang="ur-PK" href="https://ahmedakg.github.io/abdullah-dental-care-website/ur/"/>
+  </url>
+  <url>
+    <loc>https://ahmedakg.github.io/abdullah-dental-care-website/treatments/root-canal.html</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ahmedakg.github.io/abdullah-dental-care-website/treatments/dental-implants.html</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ahmedakg.github.io/abdullah-dental-care-website/treatments/braces-aligners.html</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ahmedakg.github.io/abdullah-dental-care-website/treatments/veneers-cosmetic.html</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ahmedakg.github.io/abdullah-dental-care-website/treatments/teeth-whitening.html</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ahmedakg.github.io/abdullah-dental-care-website/treatments/kids-dentistry.html</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ahmedakg.github.io/abdullah-dental-care-website/treatments/wisdom-tooth-surgery.html</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ahmedakg.github.io/abdullah-dental-care-website/treatments/gum-disease-periodontics.html</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
   </url>
 </urlset>

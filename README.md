@@ -22,6 +22,11 @@ Open http://localhost:3000.
 | `assets/img/clinic-room.jpg` | Hero photograph — treatment room (1248×832) |
 | `assets/img/digital-dentistry.jpg` | About photograph — shade matching and scanning (1184×880) |
 | `assets/img/og-image.jpg` | Link-preview card for WhatsApp, Facebook, X, LinkedIn, iMessage (1200×630) |
+| `assets/img/*.webp` | WebP versions of clinic photos for faster loading (picture element with JPG fallback) |
+| `treatments/*.html` | 8 treatment landing pages (root canal, implants, braces/aligners, veneers, whitening, kids, wisdom tooth, gum care) with Service + FAQPage + BreadcrumbList schema |
+| `ur/index.html` | Urdu-language homepage (RTL) with hreflang alternates |
+| `CITATIONS.md` | Free local-SEO citation checklist + NAP template + IndexNow key |
+| `829c9ffcb61d4f73916fd138f63eda38.txt` | IndexNow verification key for instant Bing/Yandex indexing |
 | `assets/img/favicon.svg` | Brand mark / favicon |
 | `robots.txt`, `sitemap.xml`, `llms.txt` | Crawler access, sitemap, and a plain-text clinic profile for AI answer engines |
 | `404.html` | Not-found page |
