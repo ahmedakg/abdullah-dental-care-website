@@ -335,9 +335,16 @@
     result.setAttribute("aria-hidden", "false");
     result.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "center" });
 
+    var isMobile = ("ontouchstart" in window) || (navigator.maxTouchPoints > 0) || /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent);
     var autoStatus = document.getElementById("waAutoStatus");
     if (autoStatus) {
-      if (autoOpened) {
+      if (isMobile) {
+        /* On phones, window.open to wa.me usually hands off to the WhatsApp app
+           and returns null even on success, so we can't detect blocking. */
+        autoStatus.textContent = "Opening WhatsApp… if it doesn't open, tap the green button below.";
+        autoStatus.classList.remove("is-blocked");
+        if (primaryWa) primaryWa.classList.add("is-pulse");
+      } else if (autoOpened) {
         autoStatus.textContent = "WhatsApp opened in a new tab — just press send.";
         autoStatus.classList.remove("is-blocked");
       } else {
