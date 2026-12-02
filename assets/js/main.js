@@ -58,6 +58,18 @@
     });
   }
 
+  /* ---------- treatment card -> preselect service in booking form ---------- */
+  document.querySelectorAll(".card__book").forEach(function (a) {
+    a.addEventListener("click", function () {
+      var service = a.getAttribute("data-book");
+      var select = document.getElementById("pService");
+      if (!service || !select) return;
+      Array.prototype.forEach.call(select.options, function (opt) {
+        if (opt.value === service) opt.selected = true;
+      });
+    });
+  });
+
   /* ---------- scroll reveal ---------- */
   var revealEls = document.querySelectorAll(".reveal");
   if (revealEls.length) {
