@@ -260,9 +260,9 @@
       "Name: " + data.name,
       "Phone: " + data.phone,
       "Service: " + data.service,
-      "Preferred date: " + formatDate(data.date),
-      "Preferred time: " + formatTime(data.time)
     ];
+    if (data.date) lines.push("Preferred date: " + formatDate(data.date));
+    if (data.time) lines.push("Preferred time: " + formatTime(data.time));
     if (data.patient) lines.push("Patient type: " + data.patient);
     if (data.notes) lines.push("Notes: " + data.notes);
     lines.push("", "Sent from the Abdullah Dental Care website");
@@ -299,6 +299,12 @@
     links.forEach(function (a) {
       a.href = waLink(a.getAttribute("data-wa"), msg);
     });
+
+    /* auto-open the main line to cut the final tap */
+    var primaryWa = result.querySelector('[data-wa="923345822622"]');
+    if (primaryWa) {
+      try { window.open(primaryWa.href, "_blank", "noopener"); } catch (err) {}
+    }
 
     formIntro.hidden = true;
     if (formNote) formNote.hidden = true;
