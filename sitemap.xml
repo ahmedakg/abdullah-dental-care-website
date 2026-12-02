@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://ahmedakg.github.io/abdullah-dental-care-website/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://ahmedakg.github.io/abdullah-dental-care-website/assets/img/clinic-room.jpg</image:loc>
+      <image:title>Treatment room at Abdullah Dental Care, Hayatabad</image:title>
+      <image:caption>Dental chair, teal accent wall and daylight in the treatment room at Abdullah Dental Care, 37-G4 Main Road, Phase 2, Hayatabad.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://ahmedakg.github.io/abdullah-dental-care-website/assets/img/digital-dentistry.jpg</image:loc>
+      <image:title>Shade matching and digital scanning at Abdullah Dental Care</image:title>
+      <image:caption>Dentist matching a tooth shade and scanning a dental model to plan a crown.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://ahmedakg.github.io/abdullah-dental-care-website/assets/img/og-image.jpg</image:loc>
+      <image:title>Abdullah Dental Care — cosmetic and family dentistry in Hayatabad, Peshawar</image:title>
+    </image:image>
+  </url>
+</urlset>
