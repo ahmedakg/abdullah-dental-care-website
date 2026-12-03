@@ -411,13 +411,6 @@ small { font-size: .84rem; }
   align-items: center;
   gap: .75rem;
 }
-.hero__photo-note {
-  margin-top: .9rem;
-  font-size: .74rem;
-  color: var(--ink-mute);
-  font-style: italic;
-  max-width: 26rem;
-}
 .hero__card--hours .pulse {
   width: 9px; height: 9px; border-radius: 50%;
   background: #25b46a;
