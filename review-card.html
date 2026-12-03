@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Review request card — Abdullah Dental Care</title>
+<style>
+  :root{
+    --cream:#FBF9F3;
+    --teal:#0B5A52;
+    --teal-deep:#063B36;
+    --terracotta:#B85C3A;
+    --ink:#1E2A28;
+    --mute:#5C6B67;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:#e9e6df;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    color:var(--ink);
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:28px;
+    padding:28px 16px 60px;
+  }
+
+  /* ---------- The card ---------- */
+  .card{
+    width:105mm;
+    height:148mm;
+    background:var(--cream);
+    border-radius:4mm;
+    padding:11mm 10mm 9mm;
+    display:flex;
+    flex-direction:column;
+    box-shadow:0 12px 34px -14px rgba(6,59,54,.35);
+    position:relative;
+    overflow:hidden;
+  }
+  .card::before{
+    content:"";
+    position:absolute;
+    inset:0 0 auto 0;
+    height:9mm;
+    background:linear-gradient(90deg,var(--teal-deep),var(--teal));
+  }
+  .card__brand{
+    margin-top:1mm;
+    font-size:3mm;
+    letter-spacing:.16em;
+    text-transform:uppercase;
+    font-weight:700;
+    color:var(--teal);
+    line-height:1.25;
+  }
+  .card__loc{
+    font-size:2.5mm;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--mute);
+    font-weight:500;
+    margin-top:.6mm;
+  }
+  .card h1{
+    font-size:11mm;
+    line-height:1.02;
+    letter-spacing:-.02em;
+    margin:6mm 0 2.5mm;
+    color:var(--teal-deep);
+  }
+  .card p.lead{
+    font-size:3.6mm;
+    line-height:1.45;
+    margin:0 0 5mm;
+    color:var(--ink);
+    max-width:62mm;
+  }
+  .qr-row{
+    display:flex;
+    align-items:center;
+    gap:5mm;
+  }
+  /* QR placeholder — replace this div with your <img> once you have the QR */
+  .qr{
+    width:42mm;
+    height:42mm;
+    flex:0 0 42mm;
+    border:0.7mm dashed var(--terracotta);
+    border-radius:2.5mm;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:3mm;
+    color:var(--terracotta);
+    font-size:2.7mm;
+    line-height:1.35;
+    font-weight:600;
+    background:#fff;
+  }
+  .qr-step{
+    font-size:3.2mm;
+    line-height:1.5;
+    color:var(--ink);
+  }
+  .qr-step strong{
+    display:block;
+    color:var(--terracotta);
+    font-size:4.2mm;
+    margin-bottom:1.2mm;
+  }
+  .card__foot{
+    margin-top:auto;
+    border-top:.3mm solid rgba(11,90,82,.18);
+    padding-top:3mm;
+  }
+  .card__thanks{
+    font-size:3.4mm;
+    font-weight:700;
+    color:var(--teal-deep);
+    margin:0 0 1mm;
+  }
+  .card__fine{
+    font-size:2.4mm;
+    color:var(--mute);
+    margin:0;
+    line-height:1.4;
+  }
+
+  /* ---------- Screen-only helpers ---------- */
+  .toolbar{
+    display:flex;
+    gap:10px;
+    align-items:center;
+    flex-wrap:wrap;
+    justify-content:center;
+  }
+  .toolbar button{
+    font:inherit;
+    font-weight:600;
+    font-size:14px;
+    border:1px solid var(--teal);
+    background:var(--teal);
+    color:#fff;
+    padding:9px 18px;
+    border-radius:999px;
+    cursor:pointer;
+  }
+  .toolbar button.ghost{
+    background:transparent;
+    color:var(--teal);
+  }
+  .hint{
+    max-width:105mm;
+    font-size:13px;
+    line-height:1.5;
+    color:#3f4a47;
+    text-align:center;
+  }
+  .hint code{
+    background:#fff;
+    border:1px solid #d9d5cb;
+    border-radius:4px;
+    padding:1px 5px;
+    font-size:12px;
+  }
+
+  /* ---------- WhatsApp template (screen only) ---------- */
+  .template{
+    width:min(105mm,92vw);
+    background:#fff;
+    border-radius:12px;
+    padding:20px;
+    box-shadow:0 12px 34px -20px rgba(6,59,54,.35);
+  }
+  .template h2{
+    margin:0 0 4px;
+    font-size:17px;
+    color:var(--teal-deep);
+  }
+  .template p{
+    margin:0 0 12px;
+    font-size:13px;
+    line-height:1.5;
+    color:var(--mute);
+  }
+  .template textarea{
+    width:100%;
+    min-height:190px;
+    resize:vertical;
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    font-size:12.5px;
+    line-height:1.55;
+    color:var(--ink);
+    background:var(--cream);
+    border:1px solid #d9d5cb;
+    border-radius:8px;
+    padding:12px;
+  }
+  .template .copy-row{
+    display:flex;
+    gap:10px;
+    align-items:center;
+    margin-top:10px;
+    flex-wrap:wrap;
+  }
+  .template .copy-row button{
+    font:inherit;
+    font-weight:600;
+    font-size:13px;
+    border:1px solid var(--terracotta);
+    background:var(--terracotta);
+    color:#fff;
+    padding:8px 14px;
+    border-radius:999px;
+    cursor:pointer;
+  }
+  .template .copy-row span{font-size:12px;color:var(--mute)}
+
+  /* ---------- Print ---------- */
+  @page{size:A6;margin:0}
+  @media print{
+    body{background:#fff;padding:0;display:block}
+    .card{
+      margin:0;
+      box-shadow:none;
+      border-radius:0;
+      width:105mm;
+      height:148mm;
+    }
+    .no-print{display:none !important}
+  }
+</style>
+</head>
+<body>
+
+  <div class="card" id="reviewCard">
+    <div class="card__brand">Abdullah Dental Care</div>
+    <div class="card__loc">Phase 2, Hayatabad</div>
+    <h1>Loved your<br>visit?</h1>
+    <p class="lead">A Google review takes 30&nbsp;seconds and helps other families in Hayatabad find us.</p>
+
+    <div class="qr-row">
+      <!-- Replace the div below with your QR image, e.g.:
+           <img class="qr" src="qr.png" alt="QR code to review Abdullah Dental Care"> -->
+      <div class="qr" aria-label="QR code placeholder">Paste your Google review QR here</div>
+      <div class="qr-step">
+        <strong>Scan to review →</strong>
+        Point your camera at the code and tap the link.
+      </div>
+    </div>
+
+    <div class="card__foot">
+      <p class="card__thanks">Thank you — Dr. Ahmed Abdullah &amp; team</p>
+      <p class="card__fine">Honest reviews only. We never edit or script them.</p>
+    </div>
+  </div>
+
+  <div class="toolbar no-print">
+    <button onclick="window.print()">Print this card</button>
+  </div>
+  <p class="hint no-print">
+    Print on A6 card stock, or on A4 and trim to 105&nbsp;×&nbsp;148&nbsp;mm.
+    Replace the dashed QR box with your review-link QR image before printing.
+  </p>
+
+  <div class="template no-print">
+    <h2>WhatsApp follow-up — copy &amp; paste</h2>
+    <p>Send the same evening to patients who consented to WhatsApp. Replace <code>[Name]</code> and <code>[REVIEW LINK]</code> before sending.</p>
+    <textarea id="waTemplate" readonly>Assalam o Alaikum [Name] ji, thank you for visiting Abdullah Dental Care today. If you're happy with your visit, a short Google review would mean a lot to us and help other families in Hayatabad find us: [REVIEW LINK]. No pressure — and please share only your honest experience. JazakAllah / thank you. — Dr. Ahmed Abdullah</textarea>
+    <div class="copy-row">
+      <button onclick="copyTemplate()">Copy message</button>
+      <span id="copyStatus" role="status"></span>
+    </div>
+  </div>
+
+<script>
+  function copyTemplate(){
+    var t = document.getElementById('waTemplate');
+    var status = document.getElementById('copyStatus');
+    t.focus();
+    t.select();
+    t.setSelectionRange(0, t.value.length);
+    var done = function(){
+      status.textContent = 'Copied ✓';
+      setTimeout(function(){ status.textContent = ''; }, 2000);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(t.value).then(done, function(){ document.execCommand('copy'); done(); });
+    } else {
+      document.execCommand('copy');
+      done();
+    }
+  }
+</script>
+
+</body>
+</html>
